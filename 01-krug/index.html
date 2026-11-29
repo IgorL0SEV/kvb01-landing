@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Веломастерская «Круг» — настройка, мойка, доставка</title>
+  <meta name="description" content="Настройка велосипеда — 1 200 ₽, мойка — 600 ₽, доставка — 400 ₽. Отметьте услуги, сразу увидьте сумму и оставьте заявку.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <p class="logo">КРУГ <span class="logo__sub">веломастерская</span></p>
+      <a class="btn btn--ghost btn--small" href="#raschet">Рассчитать стоимость</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Первый экран: тёплая кремовая подложка, серифный заголовок, фото-арка -->
+    <section class="hero">
+      <div class="hero__text">
+        <p class="overline">Веломастерская «Круг» · г. ГОРОД</p>
+        <h1>Настроим, отмоем,<br><em>привезём.</em></h1>
+        <p class="hero__lead">Настройка, мойка и доставка от двери до двери.
+          Отметьте нужные услуги и сразу увидите сумму.</p>
+        <div class="hero__cta">
+          <a class="btn btn--accent btn--big" href="#raschet">Рассчитать стоимость</a>
+          <p class="hero__note">Обычно готово за 1 день</p>
+        </div>
+        <p class="hero__prices">
+          <span><b data-price-for="tune"></b> настройка</span>
+          <span><b data-price-for="wash"></b> мойка</span>
+          <span><b data-price-for="delivery"></b> доставка</span>
+        </p>
+      </div>
+      <div class="hero__photo">
+        <img src="photos/bike-hero.jpg" alt="Велосипед у открытой двери мастерской «Круг»">
+      </div>
+    </section>
+
+    <!-- Услуги: примеры работ и доставка -->
+    <section class="services container">
+      <h2>Что входит в обслуживание</h2>
+      <div class="services__grid">
+        <article class="card">
+          <img class="card__photo" src="photos/bike-tune.jpg" alt="Механик настраивает задний переключатель">
+          <div class="card__body">
+            <h3>Настройка</h3>
+            <p class="card__price"><span data-price-for="tune">1&nbsp;200&nbsp;₽</span></p>
+            <p class="card__text">Переключатели, тормоза, цепь и колёса — велосипед едет тихо и точно.</p>
+            <p class="card__term">Готово за 1 день</p>
+          </div>
+        </article>
+        <article class="card">
+          <img class="card__photo" src="photos/bike-wash.jpg" alt="Велосипед моют из шланга у мастерской">
+          <div class="card__body">
+            <h3>Мойка</h3>
+            <p class="card__price"><span data-price-for="wash">600&nbsp;₽</span></p>
+            <p class="card__text">Отмываем раму, цепь и звёзды, после сушки смазываем цепь.</p>
+            <p class="card__term">Готово за 1 день</p>
+          </div>
+        </article>
+      </div>
+      <article class="delivery">
+        <img class="delivery__photo" src="photos/bike-delivery.jpg" alt="Велосипед катят к дверям мастерской">
+        <div class="delivery__body">
+          <h3>Доставка <span class="badge">доп. услуга</span></h3>
+          <p class="card__price"><span data-price-for="delivery">400&nbsp;₽</span></p>
+          <p class="card__text">Заберём велосипед и привезём обратно готовый.
+            При заказе вместе с любой услугой — скидка 15% на доставку.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Вид мастерской -->
+    <section class="workshop">
+      <div class="workshop__photo">
+        <img src="photos/bike-workshop.jpg" alt="Верстак и инструменты в мастерской «Круг»">
+      </div>
+      <div class="workshop__text">
+        <h2>Рабочая мастерская</h2>
+        <p>Верстак, инструмент на стене и мастера, которые каждый день возвращают велосипедам ход.</p>
+        <p class="workshop__address">г. ГОРОД, ул. УЛИЦА, д. 11 · Ежедневно, 10:00–19:00</p>
+      </div>
+    </section>
+
+    <!-- Расчёт и заявка -->
+    <section class="calc container" id="raschet">
+      <h2>Рассчитайте и оставьте заявку</h2>
+      <form id="order-form" data-endpoint="" novalidate>
+        <div class="calc__grid">
+          <div class="calc__services">
+            <p class="calc__caption">Выберите услуги</p>
+            <label class="option">
+              <input type="checkbox" name="service" value="tune">
+              <span class="option__name">Настройка</span>
+              <span class="option__price" data-price-for="tune">1&nbsp;200&nbsp;₽</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="service" value="wash">
+              <span class="option__name">Мойка</span>
+              <span class="option__price" data-price-for="wash">600&nbsp;₽</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="service" value="delivery">
+              <span class="option__name">Доставка <span class="badge">доп.</span></span>
+              <span class="option__price" data-price-for="delivery">400&nbsp;₽</span>
+            </label>
+            <p class="field-error" id="services-error" hidden></p>
+          </div>
+
+          <div class="calc__side">
+            <div class="summary">
+              <p class="summary__label">Итого</p>
+              <p class="summary__total" id="total" aria-live="polite">0 ₽</p>
+              <p class="calc__empty" id="total-hint" hidden>Отметьте хотя бы одну услугу</p>
+              <p class="discount" id="discount-line" hidden>
+                Доставка −15%: <s id="delivery-old-price">400 ₽</s> →
+                <strong id="delivery-new-price">340 ₽</strong>
+              </p>
+            </div>
+            <div class="field">
+              <label for="name">Имя</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+              <p class="field-error" id="name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="contact">Телефон или email</label>
+              <input id="contact" name="contact" type="text" placeholder="+7 … или вы@почта">
+              <p class="field-error" id="contact-error" hidden></p>
+            </div>
+            <button type="submit" class="btn btn--accent btn--big calc__submit">Отправить заявку</button>
+            <p class="status" id="status" role="status" aria-live="polite"></p>
+            <p class="calc__hint">Обычно готово за 1 день. В высокий сезон и выходные срок может
+              сдвинуться — предупредим заранее.</p>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <p class="logo logo--footer">КРУГ <span class="logo__sub">веломастерская</span></p>
+      <p>г. ГОРОД, ул. УЛИЦА, д. 11</p>
+      <p>Ежедневно, 10:00–19:00</p>
+      <p>Telegram: @телеграмм_круг<br>Почта: круг@gmail.com</p>
+    </div>
+  </footer>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>
